@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate AI — Learn Smarter. Revise Faster.</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & TOKENS (Lavender, White & Soft Purple SaaS Theme)
+           ========================================================================== */
+        :root {
+            --bg-main: #FAF8FF;
+            --bg-surface: #FFFFFF;
+            --bg-lavender-50: #F5F2FF;
+            --bg-lavender-100: #EDE7FF;
+            --bg-lavender-200: #DDD3FE;
+            --primary-500: #7C3AED;
+            --primary-600: #6D28D9;
+            --primary-700: #5B21B6;
+            --primary-light: #A78BFA;
+            --accent-pink: #EC4899;
+            --accent-teal: #0D9488;
+            --text-dark: #1E1B4B;
+            --text-muted: #5B5775;
+            --text-light: #8C87A6;
+            --border-color: #E6E0FA;
+            --success-bg: #ECFDF5;
+            --success-text: #059669;
+            --danger-bg: #FEF2F2;
+            --danger-text: #DC2626;
+            --warning-bg: #FFFBEB;
+            --warning-text: #D97706;
+            --shadow-sm: 0 2px 8px rgba(109, 40, 217, 0.05);
+            --shadow-md: 0 8px 24px rgba(109, 40, 217, 0.08);
+            --shadow-lg: 0 16px 40px rgba(109, 40, 217, 0.14);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* ==========================================================================
+           2. REUSABLE COMPONENTS (Buttons, Inputs, Badges, Modals, Toasts)
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.925rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-lavender-100);
+            color: var(--primary-700);
+            border-color: var(--bg-lavender-200);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--bg-lavender-200);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-surface);
+            color: var(--text-dark);
+            border-color: var(--border-color);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background-color: var(--bg-lavender-50);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-lavender-100);
+            color: var(--primary-700);
+        }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: 0.84rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            border-radius: var(--radius-md);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--bg-lavender-100);
+            color: var(--primary-700);
+        }
+
+        .badge-demo {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            border: 1px solid #FDE68A;
+        }
+
+        .badge-live {
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #A7F3D0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: var(--bg-surface);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-dark);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--primary-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            animation: slideInRight 0.3s ease forwards;
+            max-width: 380px;
+        }
+
+        .toast.success { border-left-color: var(--success-text); }
+        .toast.error { border-left-color: var(--danger-text); }
+        .toast.warning { border-left-color: var(--warning-text); }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Loading Overlay */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .spinner-purple {
+            border-color: rgba(124, 58, 237, 0.2);
+            border-top-color: var(--primary-600);
+            width: 36px;
+            height: 36px;
+            border-width: 3px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           3. LANDING PAGE STYLES
+           ========================================================================== */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 248, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--primary-500), #9333EA);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-600);
+        }
+
+        .hero {
+            padding: 80px 5% 90px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, #EDE7FF 0%, #FAF8FF 65%);
+            position: relative;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            background: #FFFFFF;
+            border: 1px solid var(--bg-lavender-200);
+            color: var(--primary-700);
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.85rem);
+            font-weight: 800;
+            line-height: 1.12;
+            max-width: 820px;
+            margin: 0 auto 20px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary-600), #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-preview-card {
+            max-width: 1020px;
+            margin: 56px auto 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 24px;
+            text-align: left;
+        }
+
+        .preview-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 7px;
+        }
+
+        .dots span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--bg-lavender-200);
+        }
+
+        .dots span:first-child { background: #FCA5A5; }
+        .dots span:nth-child(2) { background: #FCD34D; }
+        .dots span:nth-child(3) { background: #6EE7B7; }
+
+        .features-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 52px;
+        }
+
+        .section-header h2 {
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--bg-lavender-100);
+            color: var(--primary-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.925rem;
+        }
+
+        /* ==========================================================================
+           4. AUTHENTICATION VIEW (Login / Signup)
+           ========================================================================== */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: radial-gradient(circle at top right, #EDE7FF, #FAF8FF 60%);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-lavender-50);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            margin: 24px 0;
+        }
+
+        .auth-tab {
+            padding: 9px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-tab.active {
+            background: var(--bg-surface);
+            color: var(--primary-700);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ==========================================================================
+           5. STUDENT DASHBOARD LAYOUT
+           ========================================================================== */
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 270px;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 200;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-nav {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.94rem;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            transition: var(--transition);
+        }
+
+        .nav-item:hover {
+            background: var(--bg-lavender-50);
+            color: var(--primary-700);
+        }
+
+        .nav-item.active {
+            background: var(--bg-lavender-100);
+            color: var(--primary-700);
+            font-weight: 600;
+        }
+
+        .subjects-box {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .subjects-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+        }
+
+        .subject-pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .subject-pill:hover, .subject-pill.active {
+            background: var(--bg-lavender-50);
+            color: var(--primary-700);
+            font-weight: 600;
+        }
+
+        .subject-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+
+        .main-workspace {
+            flex: 1;
+            margin-left: 270px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .workspace-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .search-bar {
+            position: relative;
+            flex: 1;
+            max-width: 420px;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            width: 17px;
+            height: 17px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 9px 14px 9px 38px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+            background: var(--bg-lavender-50);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: #FFFFFF;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .workspace-content {
+            padding: 28px;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Dashboard Metrics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--bg-lavender-100);
+            color: var(--primary-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-info h4 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .stat-info span {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* Upload / Ingest Studio */
+        .studio-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 28px;
+        }
+
+        .source-tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .source-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .source-tab.active {
+            background: var(--bg-lavender-100);
+            border-color: var(--primary-500);
+            color: var(--primary-700);
+        }
+
+        .dropzone {
+            border: 2px dashed var(--primary-light);
+            border-radius: var(--radius-lg);
+            background: var(--bg-lavender-50);
+            padding: 36px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            background: var(--bg-lavender-100);
+            border-color: var(--primary-600);
+        }
+
+        /* Study Material Workspace Tabs (Notes, Flashcards, Quiz, AI Tutor) */
+        .study-tabs {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-lavender-100);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            overflow-x: auto;
+        }
+
+        .study-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .study-tab-btn.active {
+            background: var(--bg-surface);
+            color: var(--primary-700);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Structured Notes Display */
+        .notes-paper {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .summary-callout {
+            background: linear-gradient(135deg, var(--bg-lavender-50), var(--bg-lavender-100));
+            border-left: 4px solid var(--primary-600);
+            padding: 18px 22px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 20px 0 28px;
+        }
+
+        .note-section-block {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--bg-lavender-100);
+        }
+
+        .note-section-block:last-child {
+            border-bottom: none;
+        }
+
+        .note-section-block h3 {
+            color: var(--primary-700);
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .note-section-block ul {
+            padding-left: 20px;
+            color: var(--text-dark);
+        }
+
+        .note-section-block li {
+            margin-bottom: 7px;
+        }
+
+        /* Interactive 3D Flashcards */
+        .flashcard-stage {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .flashcard-container {
+            perspective: 1200px;
+            height: 300px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-container.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            background: var(--bg-surface);
+            border: 2px solid var(--bg-lavender-200);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, #FFFFFF, var(--bg-lavender-50));
+            border-color: var(--primary-light);
+        }
+
+        /* MCQ Quiz Engine */
+        .quiz-question-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-top: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: var(--bg-lavender-50);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-600);
+            background: var(--bg-lavender-100);
+            font-weight: 600;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success-text);
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--danger-text);
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .explanation-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-lavender-50);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border-left: 3px solid var(--primary-500);
+        }
+
+        /* AI Tutor Chat */
+        .chat-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: var(--bg-main);
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 13px 17px;
+            border-radius: 16px;
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+
+        .chat-bubble.user {
+            align-self: flex-end;
+            background: var(--primary-600);
+            color: #FFFFFF;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.ai {
+            align-self: flex-start;
+            background: var(--bg-surface);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            border-bottom-left-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chat-input-row {
+            padding: 14px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 27, 75, 0.45);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Mobile Responsiveness */
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-workspace {
+                margin-left: 0;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- ======================================================================
+         VIEW 1: SAAS LANDING PAGE
+         ====================================================================== -->
+    <section id="view-landing" class="view-section active">
+        <nav class="navbar">
+            <div class="logo" onclick="navigate('landing')">
+                <div class="logo-icon"><i data-lucide="sparkles"></i></div>
+                <span>StudyMate <span style="color: var(--primary-600);">AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#workflow">How It Works</a>
+                <a href="#architecture">Tech Stack</a>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-ghost" onclick="navigate('auth', 'login')">Log In</button>
+                <button class="btn btn-primary" onclick="navigate('auth', 'signup')">Start Free</button>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-pill">
+                <i data-lucide="zap" style="width:16px;height:16px;"></i>
+                AI-Powered Study Operating System
+            </div>
+            <h1>Learn Smarter. <span>Revise Faster.</span></h1>
+            <p>
+                Transform PDFs, lecture slides, DOCX notes, and YouTube lectures into structured study guides, active-recall flashcards, graded MCQ quizzes, and a source-grounded AI tutor in seconds.
+            </p>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-lg" onclick="launchDemoWorkspace()">
+                    <i data-lucide="rocket"></i> Launch Instant Demo Workspace
+                </button>
+                <button class="btn btn-outline btn-lg" onclick="navigate('auth', 'signup')">
+                    Create Student Account
+                </button>
+            </div>
+
+            <!-- Interactive SaaS Dashboard Preview Mockup -->
+            <div class="hero-preview-card">
+                <div class="preview-topbar">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="badge">StudyMate AI Workspace • Cellular Respiration & ATP</span>
+                    <span class="badge badge-live">Context Grounded</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;">
+                    <div style="background: var(--bg-lavender-50); padding: 18px; border-radius: 14px;">
+                        <strong style="color: var(--primary-700); display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+                            <i data-lucide="file-text" style="width:17px;"></i> Structured Notes
+                        </strong>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">
+                            Auto-extracted headings, executive summary, and bulleted key takeaways ready for one-click Markdown or TXT export.
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-lavender-50); padding: 18px; border-radius: 14px;">
+                        <strong style="color: var(--primary-700); display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+                            <i data-lucide="layers" style="width:17px;"></i> Active Recall Flashcards
+                        </strong>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">
+                            Interactive 3D flip cards generated directly from definitions, formulas, and core concepts in your material.
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-lavender-50); padding: 18px; border-radius: 14px;">
+                        <strong style="color: var(--primary-700); display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+                            <i data-lucide="message-square-code" style="width:17px;"></i> Grounded AI Tutor
+                        </strong>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">
+                            Ask any doubt—answers cite your uploaded document and explicitly notify you if a topic is outside your notes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <h2>Everything You Need to Ace Every Exam</h2>
+                <p>Built for university students, researchers, and lifelong learners who want zero-fluff revision tools.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="upload-cloud"></i></div>
+                    <h3>Multi-Format Ingestion</h3>
+                    <p>Upload PDF, PPTX, and DOCX files, paste lecture transcripts, or extract captions directly from YouTube educational videos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="book-open"></i></div>
+                    <h3>Structured Smart Notes</h3>
+                    <p>Generates clean hierarchical headings, concise summaries, and exam-ready bullet points you can edit, save, and download.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="repeat"></i></div>
+                    <h3>3D Flip Flashcards</h3>
+                    <p>Master terminology and concepts faster with instant question-and-answer flashcards built from your exact study source.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="check-circle-2"></i></div>
+                    <h3>MCQ Practice Quizzes</h3>
+                    <p>Test your retention with auto-graded multiple-choice questions, instant score tracking, and detailed answer explanations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="bot"></i></div>
+                    <h3>Strict Source-Grounded Chat</h3>
+                    <p>Eliminates hallucinations by answering strictly from your uploaded material and stating clearly when info is unavailable.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="folder-kanban"></i></div>
+                    <h3>Subjects & Progress Analytics</h3>
+                    <p>Organize study sets into color-coded subjects, search across all saved notes, and monitor your quiz score history.</p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: LOGIN & SIGNUP PAGE
+         ====================================================================== -->
+    <section id="view-auth" class="view-section">
+        <div class="auth-wrapper">
+            <div class="auth-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="logo" onclick="navigate('landing')">
+                        <div class="logo-icon"><i data-lucide="sparkles"></i></div>
+                        <span>StudyMate <span style="color: var(--primary-600);">AI</span></span>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" onclick="navigate('landing')">Back</button>
+                </div>
+
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active" onclick="switchAuthMode('login')">Log In</button>
+                    <button id="tab-signup" class="auth-tab" onclick="switchAuthMode('signup')">Sign Up</button>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group" id="group-fullname" style="display: none;">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="auth-name" class="form-control" placeholder="e.g., Aarav Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="auth-email" class="form-control" required placeholder="student@university.edu">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="auth-password" class="form-control" required minlength="6" placeholder="Minimum 6 characters">
+                    </div>
+                    <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                        Log In to Workspace
+                    </button>
+                </form>
+
+                <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: center;">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Want to test without setting up MySQL first?</p>
+                    <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" onclick="launchDemoWorkspace()">
+                        <i data-lucide="play-circle"></i> Continue in Instant Demo Mode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: STUDENT DASHBOARD & STUDY WORKSPACE
+         ====================================================================== -->
+    <section id="view-dashboard" class="view-section">
+        <div class="app-shell">
+            <!-- Left Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo" onclick="switchDashboardTab('overview')">
+                    <div class="logo-icon"><i data-lucide="sparkles"></i></div>
+                    <span>StudyMate <span style="color: var(--primary-600);">AI</span></span>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-nav="overview" onclick="switchDashboardTab('overview')">
+                        <i data-lucide="layout-dashboard"></i> Dashboard & Upload
+                    </button>
+                    <button class="nav-item" data-nav="workspace" onclick="switchDashboardTab('workspace')">
+                        <i data-lucide="book-open-check"></i> Active Study Studio
+                    </button>
+                    <button class="nav-item" data-nav="history" onclick="switchDashboardTab('history')">
+                        <i data-lucide="history"></i> Study History & Scores
+                    </button>
+
+                    <div class="subjects-box">
+                        <div class="subjects-header">
+                            <span>Subjects</span>
+                            <button class="btn btn-ghost btn-sm" style="padding: 2px 6px;" onclick="openSubjectModal()" title="New Subject">
+                                <i data-lucide="plus" style="width:15px;height:15px;"></i>
+                            </button>
+                        </div>
+                        <div id="sidebar-subjects-list"></div>
+                    </div>
+                </nav>
+
+                <div style="padding-top: 14px; border-top: 1px solid var(--border-color);">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <div style="width:36px;height:36px;border-radius:50%;background:var(--bg-lavender-200);color:var(--primary-700);display:flex;align-items:center;justify-content:center;font-weight:700;" id="user-avatar">S</div>
+                        <div style="overflow:hidden;">
+                            <div style="font-weight:600; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="user-display-name">Student</div>
+                            <div style="font-size:0.76rem; color:var(--text-light);" id="connection-mode-label">Demo Mode Active</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline btn-sm" style="width:100%;" onclick="logout()">
+                        <i data-lucide="log-out" style="width:15px;"></i> Sign Out
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-workspace">
+                <header class="workspace-header">
+                    <div style="display:flex; align-items:center; gap:12px; flex:1;">
+                        <button class="btn btn-outline btn-sm mobile-menu-btn" onclick="toggleSidebar()">
+                            <i data-lucide="menu"></i>
+                        </button>
+                        <div class="search-bar">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="global-search" placeholder="Search saved notes, topics, or subjects..." oninput="handleSearch(this.value)">
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span id="api-status-badge" class="badge badge-demo">Demo Mode (Sample & Local AI)</span>
+                        <button class="btn btn-primary btn-sm" onclick="switchDashboardTab('overview')">
+                            <i data-lucide="plus"></i> New Study Set
+                        </button>
+                    </div>
+                </header>
+
+                <div class="workspace-content">
+                    <!-- TAB A: OVERVIEW & CONTENT INGESTION -->
+                    <div id="dash-tab-overview" class="dash-panel">
+                        <div style="margin-bottom: 22px;">
+                            <h2 style="font-size: 1.65rem;">Welcome back, <span id="welcome-name">Scholar</span> 👋</h2>
+                            <p style="color: var(--text-muted);">Upload lecture files, paste notes, or drop a YouTube link to generate your revision pack.</p>
+                        </div>
+
+                        <!-- Progress Metrics -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i data-lucide="files"></i></div>
+                                <div class="stat-info">
+                                    <h4 id="stat-materials">0</h4>
+                                    <span>Study Sets Saved</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i data-lucide="layers"></i></div>
+                                <div class="stat-info">
+                                    <h4 id="stat-flashcards">0</h4>
+                                    <span>Flashcards Created</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i data-lucide="award"></i></div>
+                                <div class="stat-info">
+                                    <h4 id="stat-avg-score">0%</h4>
+                                    <span>Average Quiz Score</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i data-lucide="folder"></i></div>
+                                <div class="stat-info">
+                                    <h4 id="stat-subjects">0</h4>
+                                    <span>Active Subjects</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Multi-Source Ingestion Studio -->
+                        <div class="studio-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+                                <h3 style="font-size: 1.2rem;">Create New AI Study Material</h3>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Subject:</label>
+                                    <select id="ingest-subject-select" class="form-control" style="padding: 7px 12px; width: auto;"></select>
+                                </div>
+                            </div>
+
+                            <div class="source-tabs">
+                                <button type="button" class="source-tab active" data-source="file" onclick="switchSourceTab('file')">
+                                    <i data-lucide="file-up"></i> Upload PDF / PPTX / DOCX
+                                </button>
+                                <button type="button" class="source-tab" data-source="text" onclick="switchSourceTab('text')">
+                                    <i data-lucide="align-left"></i> Paste Study Text
+                                </button>
+                                <button type="button" class="source-tab" data-source="youtube" onclick="switchSourceTab('youtube')">
+                                    <i data-lucide="youtube"></i> YouTube Video Link
+                                </button>
+                            </div>
+
+                            <!-- Input 1: File Dropzone -->
+                            <div id="source-panel-file" class="source-panel">
+                                <div class="dropzone" id="file-dropzone" onclick="document.getElementById('file-input').click()">
+                                    <i data-lucide="cloud-upload" style="width:42px; height:42px; color:var(--primary-600); margin-bottom:10px;"></i>
+                                    <h4 style="margin-bottom:4px;">Click to upload or drag & drop your file</h4>
+                                    <p style="font-size:0.86rem; color:var(--text-muted);">Supports .PDF, .PPTX, .DOCX, and .TXT (Max 15MB)</p>
+                                    <div id="selected-file-badge" style="margin-top:12px; display:none;"></div>
+                                    <input type="file" id="file-input" accept=".pdf,.pptx,.docx,.txt" style="display:none;" onchange="handleFileSelected(this)">
+                                </div>
+                            </div>
+
+                            <!-- Input 2: Paste Raw Text -->
+                            <div id="source-panel-text" class="source-panel" style="display:none;">
+                                <div class="form-group">
+                                    <label class="form-label">Topic / Title</label>
+                                    <input type="text" id="paste-title" class="form-control" placeholder="e.g., Operating Systems: Process Scheduling Algorithms">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label">Paste Lecture Notes, Article, or Textbook Excerpt</label>
+                                    <textarea id="paste-content" class="form-control" rows="6" placeholder="Paste your educational text here (minimum 80 characters for best results)..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Input 3: YouTube URL -->
+                            <div id="source-panel-youtube" class="source-panel" style="display:none;">
+                                <div class="form-group">
+                                    <label class="form-label">YouTube Educational Video URL</label>
+                                    <input type="url" id="youtube-url" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+                                </div>
+                                <p style="font-size:0.84rem; color:var(--text-muted);">
+                                    <i data-lucide="info" style="width:14px; display:inline; vertical-align:middle;"></i>
+                                    StudyMate AI extracts available English/auto-generated captions from the video and synthesizes structured notes, flashcards, and quizzes.
+                                </p>
+                            </div>
+
+                            <div style="margin-top: 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                                <button type="button" class="btn btn-ghost btn-sm" onclick="loadSampleIntoPaste()">
+                                    <i data-lucide="sparkles"></i> Fill Sample Lecture Text
+                                </button>
+                                <button type="button" id="generate-btn" class="btn btn-primary" onclick="processStudyMaterial()">
+                                    <i data-lucide="wand-2"></i> Generate Notes, Flashcards & Quiz
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Study Sets Grid -->
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                                <h3 style="font-size:1.15rem;">Your Saved Study Library</h3>
+                                <span id="library-filter-label" style="font-size:0.85rem; color:var(--text-muted);">Showing all subjects</span>
+                            </div>
+                            <div id="materials-grid" class="features-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB B: ACTIVE STUDY STUDIO (Notes, Flashcards, Quiz, AI Tutor) -->
+                    <div id="dash-tab-workspace" class="dash-panel" style="display:none;">
+                        <div id="active-material-header" style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                                    <span class="badge" id="active-subject-badge">Biology</span>
+                                    <span style="font-size:0.82rem; color:var(--text-light);" id="active-source-badge">PDF Document</span>
+                                </div>
+                                <h2 id="active-material-title" style="font-size:1.6rem;">Cellular Respiration & ATP Synthesis</h2>
+                            </div>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <button class="btn btn-outline btn-sm" onclick="downloadNotes('md')">
+                                    <i data-lucide="download"></i> Download .MD
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="downloadNotes('txt')">
+                                    <i data-lucide="file-text"></i> Download .TXT
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Study Mode Switcher -->
+                        <div class="study-tabs">
+                            <button class="study-tab-btn active" data-study="notes" onclick="switchStudySubtab('notes')">
+                                <i data-lucide="file-text"></i> Structured Notes
+                            </button>
+                            <button class="study-tab-btn" data-study="flashcards" onclick="switchStudySubtab('flashcards')">
+                                <i data-lucide="layers"></i> Flashcards (<span id="fc-count-badge">0</span>)
+                            </button>
+                            <button class="study-tab-btn" data-study="quiz" onclick="switchStudySubtab('quiz')">
+                                <i data-lucide="help-circle"></i> MCQ Quiz (<span id="quiz-count-badge">0</span>)
+                            </button>
+                            <button class="study-tab-btn" data-study="chat" onclick="switchStudySubtab('chat')">
+                                <i data-lucide="bot"></i> AI Tutor Chat
+                            </button>
+                        </div>
+
+                        <!-- Subtab 1: Structured Notes -->
+                        <div id="subtab-notes" class="study-subpanel">
+                            <div class="notes-paper" id="notes-render-area"></div>
+                        </div>
+
+                        <!-- Subtab 2: Interactive Flashcards -->
+                        <div id="subtab-flashcards" class="study-subpanel" style="display:none;">
+                            <div class="flashcard-stage">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                                    <span class="badge" id="fc-progress-text">Card 1 of 6</span>
+                                    <span style="font-size:0.85rem; color:var(--text-muted);">Click card to flip</span>
+                                </div>
+                                <div class="flashcard-container" id="flashcard-card" onclick="this.classList.toggle('flipped')">
+                                    <div class="flashcard-inner">
+                                        <div class="flashcard-face flashcard-front">
+                                            <span class="badge" style="margin-bottom:14px;">Question / Term</span>
+                                            <h3 id="fc-front-text" style="font-size:1.3rem;">Loading...</h3>
+                                        </div>
+                                        <div class="flashcard-face flashcard-back">
+                                            <span class="badge badge-live" style="margin-bottom:14px;">Answer / Explanation</span>
+                                            <p id="fc-back-text" style="font-size:1.08rem; color:var(--text-dark);">Loading...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display:flex; justify-content:center; gap:14px;">
+                                    <button class="btn btn-outline" onclick="prevFlashcard()">
+                                        <i data-lucide="arrow-left"></i> Previous
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="document.getElementById('flashcard-card').classList.toggle('flipped')">
+                                        <i data-lucide="rotate-cw"></i> Flip Card
+                                    </button>
+                                    <button class="btn btn-primary" onclick="nextFlashcard()">
+                                        Next <i data-lucide="arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subtab 3: MCQ Quiz -->
+                        <div id="subtab-quiz" class="study-subpanel" style="display:none;">
+                            <div id="quiz-score-banner" style="display:none; margin-bottom:20px;" class="summary-callout"></div>
+                            <div id="quiz-questions-container"></div>
+                            <div style="margin-top:20px; display:flex; gap:12px;">
+                                <button class="btn btn-primary" id="submit-quiz-btn" onclick="submitQuiz()">
+                                    <i data-lucide="check-circle"></i> Submit & Grade Quiz
+                                </button>
+                                <button class="btn btn-outline" onclick="resetQuiz()">
+                                    <i data-lucide="refresh-ccw"></i> Retake Quiz
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Subtab 4: Source-Grounded AI Chat -->
+                        <div id="subtab-chat" class="study-subpanel" style="display:none;">
+                            <div class="chat-box">
+                                <div style="padding:12px 18px; background:var(--bg-lavender-50); border-bottom:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-size:0.86rem; font-weight:600; color:var(--primary-700);">
+                                        <i data-lucide="shield-check" style="width:15px; display:inline; vertical-align:middle;"></i>
+                                        Grounded strictly in: <span id="chat-context-title">Current Material</span>
+                                    </span>
+                                    <button class="btn btn-ghost btn-sm" onclick="clearChat()">Clear</button>
+                                </div>
+                                <div class="chat-messages" id="chat-messages"></div>
+                                <form class="chat-input-row" onsubmit="sendChatMessage(event)">
+                                    <input type="text" id="chat-input" class="form-control" placeholder="Ask a question about this study material..." required>
+                                    <button type="submit" id="chat-send-btn" class="btn btn-primary">
+                                        <i data-lucide="send"></i> Ask
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB C: STUDY HISTORY & ANALYTICS -->
+                    <div id="dash-tab-history" class="dash-panel" style="display:none;">
+                        <h2 style="font-size:1.55rem; margin-bottom:6px;">Study History & Quiz Performance</h2>
+                        <p style="color:var(--text-muted); margin-bottom:24px;">Track your completed quizzes, accuracy scores, and revision timeline.</p>
+
+                        <div class="studio-card">
+                            <h3 style="margin-bottom:14px;">Recent Quiz Attempts</h3>
+                            <div id="quiz-history-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- MODAL: CREATE NEW SUBJECT -->
+    <div id="subject-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3 style="margin-bottom:14px;">Create New Subject Folder</h3>
+            <form onsubmit="createSubject(event)">
+                <div class="form-group">
+                    <label class="form-label">Subject Name</label>
+                    <input type="text" id="new-subject-name" class="form-control" required placeholder="e.g., Data Structures, Organic Chemistry">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Color Tag</label>
+                    <select id="new-subject-color" class="form-control">
+                        <option value="#7C3AED">Royal Lavender (#7C3AED)</option>
+                        <option value="#EC4899">Rose Berry (#EC4899)</option>
+                        <option value="#0D9488">Emerald Teal (#0D9488)</option>
+                        <option value="#2563EB">Cobalt Blue (#2563EB)</option>
+                        <option value="#D97706">Amber Gold (#D97706)</option>
+                    </select>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeSubjectModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           STUDYMATE AI — FRONTEND CONTROLLER & INTELLIGENT DUAL-MODE ENGINE
+           Seamlessly connects to Flask API (/api/*) when running locally, and
+           provides full offline/preview functionality in Demo Mode.
+           ========================================================================== */
+        const API_BASE = window.location.origin.includes('http') && !window.location.origin.includes('null')
+            ? '/api'
+            : 'http://127.0.0.1:5000/api';
+
+        const STATE = {
+            token: localStorage.getItem('sm_token') || null,
+            user: JSON.parse(localStorage.getItem('sm_user') || 'null'),
+            backendAvailable: false,
+            subjects: [],
+            materials: [],
+            quizHistory: [],
+            selectedSubjectId: 'all',
+            activeSourceTab: 'file',
+            selectedFile: null,
+            activeMaterial: null,
+            currentFlashcardIdx: 0,
+            quizSelections: {},
+            quizSubmitted: false,
+            chatHistory: []
+        };
+
+        // Pre-loaded realistic sample study set for instant exploration
+        const SAMPLE_MATERIAL = {
+            id: 'demo-mat-1',
+            subject_id: 'subj-1',
+            subject_name: 'Molecular Biology',
+            title: 'Cellular Respiration & Oxidative Phosphorylation',
+            source_type: 'PDF Lecture',
+            created_at: new Date().toLocaleDateString(),
+            raw_text: `Cellular respiration is the set of metabolic reactions and processes that take place in the cells of organisms to convert chemical energy from oxygen molecules or nutrients into adenosine triphosphate (ATP), and then release waste products. The reactions involved in respiration are catabolic reactions, which break large molecules into smaller ones, releasing energy. Cellular respiration occurs in four main stages: Glycolysis, Pyruvate Oxidation, the Citric Acid (Krebs) Cycle, and Oxidative Phosphorylation. Glycolysis takes place in the cytoplasm and breaks down one 6-carbon glucose molecule into two 3-carbon pyruvate molecules, yielding a net gain of 2 ATP and 2 NADH without requiring oxygen (anaerobic). Pyruvate oxidation converts pyruvate into Acetyl-CoA inside the mitochondrial matrix, releasing CO2 and generating NADH. The Citric Acid Cycle completes the oxidation of glucose derivatives in the mitochondrial matrix, producing 2 ATP, 6 NADH, and 2 FADH2 per glucose molecule. Finally, Oxidative Phosphorylation occurs across the inner mitochondrial membrane via the Electron Transport Chain (ETC) and Chemiosmosis. NADH and FADH2 donate electrons to the ETC, pumping protons (H+) into the intermembrane space to establish an electrochemical proton gradient. ATP synthase uses this proton-motive force to synthesize approximately 28 to 32 ATP molecules, with oxygen acting as the final electron acceptor to form water.`,
+            summary: 'Cellular respiration is a four-stage catabolic pathway that converts biochemical energy from glucose into usable ATP (~30–34 ATP per glucose). It begins anaerobically in the cytoplasm via glycolysis and concludes aerobically in the mitochondria through the Citric Acid Cycle and Oxidative Phosphorylation, where oxygen serves as the final electron acceptor.',
+            sections: [
+                {
+                    heading: '1. Glycolysis (Cytoplasmic Phase)',
+                    points: [
+                        'Occurs in the cytosol and does not require oxygen (anaerobic).',
+                        'Splits one 6-carbon glucose molecule into two 3-carbon pyruvate molecules.',
+                        'Produces a net yield of 2 ATP and 2 NADH electron carriers.'
+                    ]
+                },
+                {
+                    heading: '2. Pyruvate Oxidation & The Citric Acid Cycle',
+                    points: [
+                        'Pyruvate enters the mitochondrial matrix and is converted into Acetyl-CoA, releasing CO2.',
+                        'The Citric Acid (Krebs) Cycle oxidizes Acetyl-CoA completely into carbon dioxide.',
+                        'Generates 2 ATP, 6 NADH, and 2 FADH2 per initial glucose molecule.'
+                    ]
+                },
+                {
+                    heading: '3. Oxidative Phosphorylation & Chemiosmosis',
+                    points: [
+                        'Takes place across the inner mitochondrial membrane via the Electron Transport Chain (ETC).',
+                        'Electrons from NADH and FADH2 drive proton (H+) pumping into the intermembrane space.',
+                        'ATP synthase harnesses the proton gradient to produce 28–32 ATP; O2 acts as the final electron acceptor forming H2O.'
+                    ]
+                }
+            ],
+            flashcards: [
+                { front: 'Where does Glycolysis take place, and does it require oxygen?', back: 'Glycolysis takes place in the cytoplasm (cytosol) and is completely anaerobic (does not require oxygen).' },
+                { front: 'What is the net ATP and NADH yield of Glycolysis per glucose molecule?', back: 'A net gain of 2 ATP and 2 NADH molecules, alongside two 3-carbon pyruvate molecules.' },
+                { front: 'What molecule enters the Citric Acid (Krebs) Cycle?', back: 'Acetyl-CoA, formed via pyruvate oxidation inside the mitochondrial matrix.' },
+                { front: 'What is the role of oxygen in Oxidative Phosphorylation?', back: 'Oxygen acts as the final electron acceptor at the end of the Electron Transport Chain, combining with electrons and H+ to form water.' },
+                { front: 'How does ATP Synthase generate ATP during Chemiosmosis?', back: 'It uses the electrochemical proton (H+) gradient across the inner mitochondrial membrane (proton-motive force) to phosphorylate ADP into ATP.' }
+            ],
+            quiz: [
+                {
+                    question: 'Which stage of cellular respiration occurs in the cytoplasm and functions anaerobically?',
+                    options: ['Citric Acid Cycle', 'Glycolysis', 'Oxidative Phosphorylation', 'Pyruvate Oxidation'],
+                    answer_index: 1,
+                    explanation: 'Glycolysis occurs in the cytoplasm and breaks glucose into pyruvate without requiring oxygen.'
+                },
+                {
+                    question: 'What serves as the final electron acceptor in the Electron Transport Chain?',
+                    options: ['Carbon Dioxide (CO2)', 'NAD+', 'Oxygen (O2)', 'Pyruvate'],
+                    answer_index: 2,
+                    explanation: 'Oxygen accepts low-energy electrons at the end of the ETC and combines with protons to produce water.'
+                },
+                {
+                    question: 'How many total NADH molecules are generated per glucose during the Citric Acid Cycle?',
+                    options: ['2 NADH', '4 NADH', '6 NADH', '10 NADH'],
+                    answer_index: 2,
+                    explanation: 'Because two Acetyl-CoA molecules enter the cycle per glucose, the Citric Acid Cycle yields 6 NADH, 2 FADH2, and 2 ATP.'
+                },
+                {
+                    question: 'Where is the proton (H+) gradient established during oxidative phosphorylation?',
+                    options: ['Across the outer nuclear envelope', 'Across the inner mitochondrial membrane', 'Inside the rough endoplasmic reticulum', 'Across the plasma membrane'],
+                    answer_index: 1,
+                    explanation: 'ETC complexes pump H+ from the mitochondrial matrix into the intermembrane space across the inner mitochondrial membrane.'
+                }
+            ]
+        };
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', async () => {
+            lucide.createIcons();
+            setupDragAndDrop();
+            await checkBackendHealth();
+
+            if (STATE.user) {
+                initDashboardData();
+                navigate('dashboard');
+            } else {
+                navigate('landing');
+            }
+        });
+
+        async function checkBackendHealth() {
+            try {
+                const res = await fetch(`${API_BASE}/health`, { method: 'GET' });
+                if (res.ok) {
+                    const data = await res.json();
+                    STATE.backendAvailable = true;
+                    const badge = document.getElementById('api-status-badge');
+                    if (data.ai_configured) {
+                        badge.className = 'badge badge-live';
+                        badge.textContent = 'Live Backend + Gemini AI Connected';
+                    } else {
+                        badge.className = 'badge badge-demo';
+                        badge.textContent = 'Live Backend (Demo AI Mode)';
+                    }
+                }
+            } catch (e) {
+                STATE.backendAvailable = false;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3600);
+        }
+
+        function navigate(viewName, authMode = 'login') {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+            if (viewName === 'auth') switchAuthMode(authMode);
+            window.scrollTo(0, 0);
+            lucide.createIcons();
+        }
+
+        function switchAuthMode(mode) {
+            const isSignup = mode === 'signup';
+            document.getElementById('tab-login').classList.toggle('active', !isSignup);
+            document.getElementById('tab-signup').classList.toggle('active', isSignup);
+            document.getElementById('group-fullname').style.display = isSignup ? 'block' : 'none';
+            document.getElementById('auth-name').required = isSignup;
+            document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Account' : 'Log In to Workspace';
+            document.getElementById('auth-form').dataset.mode = mode;
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const mode = e.target.dataset.mode || 'login';
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            const fullName = document.getElementById('auth-name').value.trim();
+
+            if (STATE.backendAvailable) {
+                try {
+                    const endpoint = mode === 'signup' ? '/auth/register' : '/auth/login';
+                    const res = await fetch(`${API_BASE}${endpoint}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ full_name: fullName, email, password })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Authentication failed');
+
+                    STATE.token = data.token;
+                    STATE.user = data.user;
+                    localStorage.setItem('sm_token', data.token);
+                    localStorage.setItem('sm_user', JSON.stringify(data.user));
+                    showToast(`Welcome, ${data.user.full_name}!`, 'success');
+                    await initDashboardData();
+                    navigate('dashboard');
+                    return;
+                } catch (err) {
+                    showToast(err.message, 'error');
+                    return;
+                }
+            }
+
+            // Local/Demo Authentication fallback
+            const userObj = {
+                id: 'demo-user',
+                full_name: fullName || email.split('@')[0],
+                email
+            };
+            STATE.user = userObj;
+            STATE.token = 'demo-token';
+            localStorage.setItem('sm_user', JSON.stringify(userObj));
+            localStorage.setItem('sm_token', 'demo-token');
+            showToast('Signed in to StudyMate AI Workspace!', 'success');
+            await initDashboardData();
+            navigate('dashboard');
+        }
+
+        async function launchDemoWorkspace() {
+            STATE.user = { id: 'demo-user', full_name: 'Alex Rivera', email: 'alex@studymate.ai' };
+            STATE.token = 'demo-token';
+            localStorage.setItem('sm_user', JSON.stringify(STATE.user));
+            localStorage.setItem('sm_token', 'demo-token');
+            await initDashboardData();
+            navigate('dashboard');
+            showToast('Loaded Demo Workspace with sample Molecular Biology pack!', 'success');
+        }
+
+        function logout() {
+            localStorage.removeItem('sm_token');
+            localStorage.removeItem('sm_user');
+            STATE.user = null;
+            STATE.token = null;
+            navigate('landing');
+            showToast('Signed out safely.');
+        }
+
+        async function initDashboardData() {
+            const name = STATE.user?.full_name || 'Student';
+            document.getElementById('user-display-name').textContent = name;
+            document.getElementById('welcome-name').textContent = name.split(' ')[0];
+            document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+            document.getElementById('connection-mode-label').textContent = STATE.backendAvailable ? 'MySQL Synced' : 'Browser Demo Storage';
+
+            if (STATE.backendAvailable && STATE.token !== 'demo-token') {
+                try {
+                    const headers = { 'Authorization': `Bearer ${STATE.token}` };
+                    const [subjRes, matRes, histRes] = await Promise.all([
+                        fetch(`${API_BASE}/subjects`, { headers }),
+                        fetch(`${API_BASE}/materials`, { headers }),
+                        fetch(`${API_BASE}/quiz/history`, { headers })
+                    ]);
+                    if (subjRes.ok) STATE.subjects = await subjRes.json();
+                    if (matRes.ok) STATE.materials = await matRes.json();
+                    if (histRes.ok) STATE.quizHistory = await histRes.json();
+                } catch (err) {
+                    console.error('Failed loading remote data:', err);
+                }
+            } else {
+                // Load or seed local demo storage
+                const savedSubj = JSON.parse(localStorage.getItem('sm_demo_subjects') || 'null');
+                const savedMats = JSON.parse(localStorage.getItem('sm_demo_materials') || 'null');
+                const savedHist = JSON.parse(localStorage.getItem('sm_demo_history') || 'null');
+
+                STATE.subjects = savedSubj || [
+                    { id: 'subj-1', name: 'Molecular Biology', color: '#7C3AED' },
+                    { id: 'subj-2', name: 'Computer Science', color: '#0D9488' },
+                    { id: 'subj-3', name: 'Macroeconomics', color: '#EC4899' }
+                ];
+                STATE.materials = savedMats || [SAMPLE_MATERIAL];
+                STATE.quizHistory = savedHist || [
+                    { material_title: 'Cellular Respiration & ATP', score: 4, total: 4, percentage: 100, attempted_at: 'Today' }
+                ];
+                persistDemoState();
+            }
+
+            if (!STATE.activeMaterial && STATE.materials.length > 0) {
+                STATE.activeMaterial = STATE.materials[0];
+            }
+
+            renderSubjects();
+            renderMaterialsGrid();
+            renderQuizHistory();
+            updateStats();
+            if (STATE.activeMaterial) renderActiveMaterial();
+        }
+
+        function persistDemoState() {
+            if (!STATE.backendAvailable || STATE.token === 'demo-token') {
+                localStorage.setItem('sm_demo_subjects', JSON.stringify(STATE.subjects));
+                localStorage.setItem('sm_demo_materials', JSON.stringify(STATE.materials));
+                localStorage.setItem('sm_demo_history', JSON.stringify(STATE.quizHistory));
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('stat-materials').textContent = STATE.materials.length;
+            const totalCards = STATE.materials.reduce((acc, m) => acc + (m.flashcards?.length || 0), 0);
+            document.getElementById('stat-flashcards').textContent = totalCards;
+            document.getElementById('stat-subjects').textContent = STATE.subjects.length;
+
+            if (STATE.quizHistory.length > 0) {
+                const avg = Math.round(STATE.quizHistory.reduce((a, q) => a + q.percentage, 0) / STATE.quizHistory.length);
+                document.getElementById('stat-avg-score').textContent = `${avg}%`;
+            } else {
+                document.getElementById('stat-avg-score').textContent = '—';
+            }
+        }
+
+        function renderSubjects() {
+            const list = document.getElementById('sidebar-subjects-list');
+            const select = document.getElementById('ingest-subject-select');
+
+            list.innerHTML = `
+                <div class="subject-pill ${STATE.selectedSubjectId === 'all' ? 'active' : ''}" onclick="filterBySubject('all')">
+                    <span><span class="subject-dot" style="background:#8C87A6;"></span>All Subjects</span>
+                    <span>${STATE.materials.length}</span>
+                </div>
+            `;
+
+            select.innerHTML = '';
+
+            STATE.subjects.forEach(s => {
+                const count = STATE.materials.filter(m => String(m.subject_id) === String(s.id)).length;
+                list.innerHTML += `
+                    <div class="subject-pill ${String(STATE.selectedSubjectId) === String(s.id) ? 'active' : ''}" onclick="filterBySubject('${s.id}')">
+                        <span><span class="subject-dot" style="background:${s.color};"></span>${escapeHtml(s.name)}</span>
+                        <span>${count}</span>
+                    </div>
+                `;
+                select.innerHTML += `<option value="${s.id}">${escapeHtml(s.name)}</option>`;
+            });
+        }
+
+        function filterBySubject(subjectId) {
+            STATE.selectedSubjectId = subjectId;
+            renderSubjects();
+            renderMaterialsGrid();
+            switchDashboardTab('overview');
+        }
+
+        function openSubjectModal() {
+            document.getElementById('subject-modal').classList.add('open');
+        }
+
+        function closeSubjectModal() {
+            document.getElementById('subject-modal').classList.remove('open');
+        }
+
+        async function createSubject(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-subject-name').value.trim();
+            const color = document.getElementById('new-subject-color').value;
+            if (!name) return;
+
+            if (STATE.backendAvailable && STATE.token !== 'demo-token') {
+                try {
+                    const res = await fetch(`${API_BASE}/subjects`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${STATE.token}`
+                        },
+                        body: JSON.stringify({ name, color })
+                    });
+                    const newSubj = await res.json();
+                    if (!res.ok) throw new Error(newSubj.error);
+                    STATE.subjects.push(newSubj);
+                } catch (err) {
+                    showToast(err.message, 'error');
+                    return;
+                }
+            } else {
+                STATE.subjects.push({ id: 'subj-' + Date.now(), name, color });
+                persistDemoState();
+            }
+
+            document.getElementById('new-subject-name').value = '';
+            closeSubjectModal();
+            renderSubjects();
+            updateStats();
+            showToast(`Subject "${name}" added!`, 'success');
+        }
+
+        function switchDashboardTab(tab) {
+            document.querySelectorAll('.dash-panel').forEach(p => p.style.display = 'none');
+            document.getElementById(`dash-tab-${tab}`).style.display = 'block';
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === tab));
+            document.getElementById('sidebar').classList.remove('open');
+            lucide.createIcons();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function switchSourceTab(source) {
+            STATE.activeSourceTab = source;
+            document.querySelectorAll('.source-tab').forEach(b => b.classList.toggle('active', b.dataset.source === source));
+            document.querySelectorAll('.source-panel').forEach(p => p.style.display = 'none');
+            document.getElementById(`source-panel-${source}`).style.display = 'block';
+        }
+
+        function setupDragAndDrop() {
+            const dz = document.getElementById('file-dropzone');
+            dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+            dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+            dz.addEventListener('drop', e => {
+                e.preventDefault();
+                dz.classList.remove('dragover');
+                if (e.dataTransfer.files.length) {
+                    const input = document.getElementById('file-input');
+                    input.files = e.dataTransfer.files;
+                    handleFileSelected(input);
+                }
+            });
+        }
+
+        function handleFileSelected(input) {
+            const file = input.files[0];
+            if (!file) return;
+            STATE.selectedFile = file;
+            const badge = document.getElementById('selected-file-badge');
+            badge.style.display = 'inline-block';
+            badge.innerHTML = `<span class="badge badge-live">Selected: ${escapeHtml(file.name)} (${(file.size / 1024).toFixed(1)} KB)</span>`;
+        }
+
+        function loadSampleIntoPaste() {
+            switchSourceTab('text');
+            document.getElementById('paste-title').value = 'Big-O Notation & Algorithm Complexity';
+            document.getElementById('paste-content').value = `Big-O notation is a mathematical notation used in computer science to describe the limiting behavior of a function when the argument tends towards a particular value or infinity. In algorithm analysis, Big-O characterizes algorithms according to how their run time or space requirements grow as the input size (n) grows. O(1) represents constant time complexity, where execution time remains independent of input size, such as accessing an array element by index or hash table lookup. O(log n) represents logarithmic time complexity, typical of binary search where the problem space is halved at each step. O(n) denotes linear time complexity, where operations scale directly with input size, such as traversing an unsorted linked list. O(n log n) is linearithmic complexity, characteristic of efficient comparison-based sorting algorithms like Merge Sort and Heap Sort. O(n^2) represents quadratic complexity, commonly seen in nested loops like Bubble Sort and Insertion Sort.`;
+            showToast('Sample lecture text loaded! Click Generate to process.', 'info');
+        }
+
+        async function processStudyMaterial() {
+            const btn = document.getElementById('generate-btn');
+            const subjectId = document.getElementById('ingest-subject-select').value;
+            const subjectObj = STATE.subjects.find(s => String(s.id) === String(subjectId)) || { id: 'subj-1', name: 'General Study' };
+
+            const formData = new FormData();
+            formData.append('subject_id', subjectObj.id);
+            formData.append('source_type', STATE.activeSourceTab);
+
+            let localTitle = '';
+            let localText = '';
+
+            if (STATE.activeSourceTab === 'file') {
+                if (!STATE.selectedFile) {
+                    showToast('Please select a PDF, PPTX, DOCX, or TXT file first.', 'warning');
+                    return;
+                }
+                formData.append('file', STATE.selectedFile);
+                localTitle = STATE.selectedFile.name.replace(/\.[^/.]+$/, '');
+                if (STATE.selectedFile.name.endsWith('.txt')) {
+                    localText = await STATE.selectedFile.text();
+                } else {
+                    localText = `Extracted study content from uploaded document "${STATE.selectedFile.name}". Key concepts include foundational definitions, structured methodologies, analytical comparisons, and practical applications covered in the lecture slides and course notes.`;
+                }
+            } else if (STATE.activeSourceTab === 'text') {
+                localTitle = document.getElementById('paste-title').value.trim() || 'Untitled Study Note';
+                localText = document.getElementById('paste-content').value.trim();
+                if (localText.length < 40) {
+                    showToast('Please paste at least 40 characters of study content.', 'warning');
+                    return;
+                }
+                formData.append('title', localTitle);
+                formData.append('text_content', localText);
+            } else if (STATE.activeSourceTab === 'youtube') {
+                const ytUrl = document.getElementById('youtube-url').value.trim();
+                if (!ytUrl || (!ytUrl.includes('youtube.com') && !ytUrl.includes('youtu.be'))) {
+                    showToast('Please enter a valid YouTube video URL.', 'warning');
+                    return;
+                }
+                formData.append('youtube_url', ytUrl);
+                localTitle = 'YouTube Lecture Summary';
+                localText = `Transcript extracted from YouTube lecture (${ytUrl}). Covers core principles, step-by-step problem solving, key terminology, and exam review takeaways.`;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<div class="spinner"></div> Extracting & Generating AI Study Pack...`;
+
+            try {
+                if (STATE.backendAvailable && STATE.token !== 'demo-token') {
+                    const res = await fetch(`${API_BASE}/materials/process`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${STATE.token}` },
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Processing failed');
+
+                    STATE.materials.unshift(data);
+                    STATE.activeMaterial = data;
+                } else {
+                    // Client-side intelligent synthesis engine for Demo Mode
+                    await new Promise(r => setTimeout(r, 900));
+                    const generated = synthesizeClientStudyPack(localTitle, localText, subjectObj, STATE.activeSourceTab.toUpperCase());
+                    STATE.materials.unshift(generated);
+                    STATE.activeMaterial = generated;
+                    persistDemoState();
+                }
+
+                renderMaterialsGrid();
+                renderSubjects();
+                updateStats();
+                openMaterialInStudio(STATE.activeMaterial.id);
+                showToast('Study notes, flashcards, and MCQ quiz generated!', 'success');
+            } catch (err) {
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="wand-2"></i> Generate Notes, Flashcards & Quiz`;
+                lucide.createIcons();
+            }
+        }
+
+        // Client-side NLP synthesizer for Demo Mode so any pasted text generates real dynamic notes/cards/quizzes
+        function synthesizeClientStudyPack(title, rawText, subjectObj, sourceLabel) {
+            const sentences = rawText
+                .replace(/\s+/g, ' ')
+                .split(/(?<=[.!?])\s+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 25);
+
+            const summary = sentences.slice(0, 2).join(' ') || rawText.slice(0, 220);
+            const mid = Math.max(1, Math.ceil(sentences.length / 2));
+
+            const sections = [
+                {
+                    heading: '1. Core Concepts & Definitions',
+                    points: sentences.slice(0, mid).slice(0, 4)
+                },
+                {
+                    heading: '2. Key Mechanisms & Takeaways',
+                    points: (sentences.slice(mid).length ? sentences.slice(mid) : sentences).slice(0, 4)
+                }
+            ];
+
+            const flashcards = sentences.slice(0, 5).map((sent, idx) => {
+                const words = sent.split(' ');
+                const keyword = words.find(w => w.length > 6 && /^[A-Za-z]/.test(w)) || `Concept #${idx + 1}`;
+                return {
+                    front: `Explain the significance of "${keyword.replace(/[^a-zA-Z0-9-]/g, '')}" in ${title}:`,
+                    back: sent
+                };
+            });
+
+            if (flashcards.length === 0) {
+                flashcards.push({ front: `Main topic of ${title}?`, back: summary });
+            }
+
+            const quiz = sentences.slice(0, 3).map((sent, idx) => {
+                const cleanSent = sent.length > 110 ? sent.slice(0, 107) + '...' : sent;
+                return {
+                    question: `Based on "${title}", which statement accurately reflects key point #${idx + 1}?`,
+                    options: [
+                        cleanSent,
+                        'This process occurs exclusively in the absence of any energy or input variables.',
+                        'The mechanism reverses standard conservation laws under normal conditions.',
+                        'None of the concepts in this unit apply to practical problem solving.'
+                    ],
+                    answer_index: 0,
+                    explanation: `Directly supported by your study material: "${sent}"`
+                };
+            });
+
+            return {
+                id: 'mat-' + Date.now(),
+                subject_id: subjectObj.id,
+                subject_name: subjectObj.name,
+                title,
+                source_type: sourceLabel,
+                created_at: new Date().toLocaleDateString(),
+                raw_text: rawText,
+                summary,
+                sections,
+                flashcards,
+                quiz
+            };
+        }
+
+        function renderMaterialsGrid(searchQuery = '') {
+            const grid = document.getElementById('materials-grid');
+            let filtered = STATE.materials;
+
+            if (STATE.selectedSubjectId !== 'all') {
+                filtered = filtered.filter(m => String(m.subject_id) === String(STATE.selectedSubjectId));
+                const sObj = STATE.subjects.find(s => String(s.id) === String(STATE.selectedSubjectId));
+                document.getElementById('library-filter-label').textContent = `Filtered by: ${sObj ? sObj.name : 'Subject'}`;
+            } else {
+                document.getElementById('library-filter-label').textContent = 'Showing all subjects';
+            }
+
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(m =>
+                    m.title.toLowerCase().includes(q) ||
+                    (m.summary && m.summary.toLowerCase().includes(q)) ||
+                    (m.subject_name && m.subject_name.toLowerCase().includes(q))
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="feature-card" style="grid-column: 1 / -1; text-align:center; padding:42px;">
+                        <p style="color:var(--text-muted); margin-bottom:14px;">No study materials match your current filter.</p>
+                        <button class="btn btn-secondary btn-sm" onclick="filterBySubject('all')">Show All Materials</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(m => `
+                <div class="feature-card" style="display:flex; flex-direction:column; justify-content:space-between; cursor:pointer;" onclick="openMaterialInStudio('${m.id}')">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <span class="badge">${escapeHtml(m.subject_name || 'General')}</span>
+                            <span style="font-size:0.78rem; color:var(--text-light);">${escapeHtml(m.source_type || 'Note')}</span>
+                        </div>
+                        <h3 style="margin-bottom:8px;">${escapeHtml(m.title)}</h3>
+                        <p style="display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:16px;">
+                            ${escapeHtml(m.summary || '')}
+                        </p>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--bg-lavender-100); font-size:0.82rem; color:var(--primary-700); font-weight:600;">
+                        <span>${m.flashcards?.length || 0} Cards • ${m.quiz?.length || 0} MCQs</span>
+                        <span>Open Studio →</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleSearch(val) {
+            switchDashboardTab('overview');
+            renderMaterialsGrid(val);
+        }
+
+        function openMaterialInStudio(materialId) {
+            const found = STATE.materials.find(m => String(m.id) === String(materialId));
+            if (!found) return;
+            STATE.activeMaterial = found;
+            STATE.currentFlashcardIdx = 0;
+            STATE.quizSelections = {};
+            STATE.quizSubmitted = false;
+            STATE.chatHistory = [
+                {
+                    role: 'ai',
+                    text: `Hi! I've loaded **"${found.title}"**. Ask me anything about this material—my answers are strictly grounded in your uploaded content.`
+                }
+            ];
+
+            renderActiveMaterial();
+            switchDashboardTab('workspace');
+            switchStudySubtab('notes');
+        }
+
+        function renderActiveMaterial() {
+            const m = STATE.activeMaterial;
+            if (!m) return;
+
+            document.getElementById('active-subject-badge').textContent = m.subject_name || 'Subject';
+            document.getElementById('active-source-badge').textContent = `${m.source_type || 'Document'} • ${m.created_at || 'Saved'}`;
+            document.getElementById('active-material-title').textContent = m.title;
+            document.getElementById('chat-context-title').textContent = m.title;
+            document.getElementById('fc-count-badge').textContent = m.flashcards?.length || 0;
+            document.getElementById('quiz-count-badge').textContent = m.quiz?.length || 0;
+
+            // 1. Render Structured Notes
+            const sectionsHtml = (m.sections || []).map(sec => `
+                <div class="note-section-block">
+                    <h3>${escapeHtml(sec.heading)}</h3>
+                    <ul>
+                        ${(sec.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            document.getElementById('notes-render-area').innerHTML = `
+                <h2 style="font-size:1.45rem; margin-bottom:6px;">${escapeHtml(m.title)}</h2>
+                <div class="summary-callout">
+                    <strong style="color:var(--primary-700); display:block; margin-bottom:4px;">Executive Summary</strong>
+                    <p style="font-size:0.95rem;">${escapeHtml(m.summary || '')}</p>
+                </div>
+                ${sectionsHtml}
+            `;
+
+            // 2. Render Flashcards
+            renderCurrentFlashcard();
+
+            // 3. Render Quiz
+            renderQuiz();
+
+            // 4. Render Chat
+            renderChatMessages();
+        }
+
+        function switchStudySubtab(subtab) {
+            document.querySelectorAll('.study-subpanel').forEach(p => p.style.display = 'none');
+            document.getElementById(`subtab-${subtab}`).style.display = 'block';
+            document.querySelectorAll('.study-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.study === subtab));
+        }
+
+        /* --- Flashcards Navigation --- */
+        function renderCurrentFlashcard() {
+            const cards = STATE.activeMaterial?.flashcards || [];
+            const cardEl = document.getElementById('flashcard-card');
+            cardEl.classList.remove('flipped');
+
+            if (!cards.length) {
+                document.getElementById('fc-progress-text').textContent = '0 Cards';
+                document.getElementById('fc-front-text').textContent = 'No flashcards generated for this item.';
+                document.getElementById('fc-back-text').textContent = '';
+                return;
+            }
+
+            const idx = STATE.currentFlashcardIdx % cards.length;
+            document.getElementById('fc-progress-text').textContent = `Card ${idx + 1} of ${cards.length}`;
+            document.getElementById('fc-front-text').textContent = cards[idx].front;
+            document.getElementById('fc-back-text').textContent = cards[idx].back;
+        }
+
+        function nextFlashcard() {
+            const cards = STATE.activeMaterial?.flashcards || [];
+            if (!cards.length) return;
+            STATE.currentFlashcardIdx = (STATE.currentFlashcardIdx + 1) % cards.length;
+            renderCurrentFlashcard();
+        }
+
+        function prevFlashcard() {
+            const cards = STATE.activeMaterial?.flashcards || [];
+            if (!cards.length) return;
+            STATE.currentFlashcardIdx = (STATE.currentFlashcardIdx - 1 + cards.length) % cards.length;
+            renderCurrentFlashcard();
+        }
+
+        /* --- Quiz Engine --- */
+        function renderQuiz() {
+            const questions = STATE.activeMaterial?.quiz || [];
+            const container = document.getElementById('quiz-questions-container');
+            const banner = document.getElementById('quiz-score-banner');
+            banner.style.display = STATE.quizSubmitted ? 'block' : 'none';
+
+            if (!questions.length) {
+                container.innerHTML = '<p>No quiz questions available for this study material.</p>';
+                return;
+            }
+
+            container.innerHTML = questions.map((q, qIdx) => {
+                const selected = STATE.quizSelections[qIdx];
+                const optionsHtml = q.options.map((opt, oIdx) => {
+                    let cls = 'quiz-option';
+                    if (STATE.quizSubmitted) {
+                        if (oIdx === q.answer_index) cls += ' correct';
+                        else if (selected === oIdx) cls += ' wrong';
+                    } else if (selected === oIdx) {
+                        cls += ' selected';
+                    }
+
+                    return `
+                        <div class="${cls}" onclick="selectQuizOption(${qIdx}, ${oIdx})">
+                            <span style="font-weight:700; color:var(--primary-700);">${String.fromCharCode(65 + oIdx)}.</span>
+                            <span>${escapeHtml(opt)}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="quiz-question-card">
+                        <h4 style="margin-bottom:10px;">Q${qIdx + 1}. ${escapeHtml(q.question)}</h4>
+                        ${optionsHtml}
+                        ${STATE.quizSubmitted ? `<div class="explanation-box"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectQuizOption(qIdx, oIdx) {
+            if (STATE.quizSubmitted) return;
+            STATE.quizSelections[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        async function submitQuiz() {
+            const questions = STATE.activeMaterial?.quiz || [];
+            if (!questions.length) return;
+
+            if (Object.keys(STATE.quizSelections).length < questions.length) {
+                showToast('Please answer all questions before submitting.', 'warning');
+                return;
+            }
+
+            let score = 0;
+            questions.forEach((q, idx) => {
+                if (STATE.quizSelections[idx] === q.answer_index) score++;
+            });
+
+            STATE.quizSubmitted = true;
+            const percentage = Math.round((score / questions.length) * 100);
+            const banner = document.getElementById('quiz-score-banner');
+            banner.innerHTML = `<strong>Quiz Completed!</strong> You scored <strong>${score} / ${questions.length} (${percentage}%)</strong>. Review the explanations below.`;
+            renderQuiz();
+
+            const attempt = {
+                material_id: STATE.activeMaterial.id,
+                material_title: STATE.activeMaterial.title,
+                score,
+                total: questions.length,
+                percentage,
+                attempted_at: new Date().toLocaleString()
+            };
+
+            STATE.quizHistory.unshift(attempt);
+            persistDemoState();
+            updateStats();
+            renderQuizHistory();
+
+            if (STATE.backendAvailable && STATE.token !== 'demo-token') {
+                try {
+                    await fetch(`${API_BASE}/quiz/submit`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${STATE.token}`
+                        },
+                        body: JSON.stringify(attempt)
+                    });
+                } catch (e) { console.error(e); }
+            }
+
+            showToast(`Quiz graded: ${percentage}%!`, 'success');
+        }
+
+        function resetQuiz() {
+            STATE.quizSelections = {};
+            STATE.quizSubmitted = false;
+            renderQuiz();
+        }
+
+        function renderQuizHistory() {
+            const container = document.getElementById('quiz-history-list');
+            if (!STATE.quizHistory.length) {
+                container.innerHTML = '<p style="color:var(--text-muted);">No quizzes attempted yet. Open any study material and take a quiz!</p>';
+                return;
+            }
+
+            container.innerHTML = STATE.quizHistory.map(item => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--bg-lavender-100);">
+                    <div>
+                        <strong style="display:block;">${escapeHtml(item.material_title)}</strong>
+                        <span style="font-size:0.82rem; color:var(--text-light);">${escapeHtml(item.attempted_at || '')}</span>
+                    </div>
+                    <span class="badge ${item.percentage >= 70 ? 'badge-live' : 'badge-demo'}">
+                        ${item.score}/${item.total} (${item.percentage}%)
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        /* --- Source-Grounded AI Chat Tutor --- */
+        function renderChatMessages() {
+            const container = document.getElementById('chat-messages');
+            container.innerHTML = STATE.chatHistory.map(msg => `
+                <div class="chat-bubble ${msg.role}">
+                    ${escapeHtml(msg.text)}
+                </div>
+            `).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function clearChat() {
+            STATE.chatHistory = [{
+                role: 'ai',
+                text: `Chat cleared. Ask any question based on "${STATE.activeMaterial?.title}".`
+            }];
+            renderChatMessages();
+        }
+
+        async function sendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const question = input.value.trim();
+            if (!question || !STATE.activeMaterial) return;
+
+            STATE.chatHistory.push({ role: 'user', text: question });
+            input.value = '';
+            renderChatMessages();
+
+            const sendBtn = document.getElementById('chat-send-btn');
+            sendBtn.disabled = true;
+
+            try {
+                if (STATE.backendAvailable && STATE.token !== 'demo-token') {
+                    const res = await fetch(`${API_BASE}/chat`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${STATE.token}`
+                        },
+                        body: JSON.stringify({
+                            material_id: STATE.activeMaterial.id,
+                            question
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Chat failed');
+                    STATE.chatHistory.push({ role: 'ai', text: data.answer });
+                } else {
+                    // Strict Source-Grounded Retrieval Engine for Demo Mode
+                    await new Promise(r => setTimeout(r, 450));
+                    const answer = answerFromMaterialContext(question, STATE.activeMaterial);
+                    STATE.chatHistory.push({ role: 'ai', text: answer });
+                }
+            } catch (err) {
+                STATE.chatHistory.push({ role: 'ai', text: `Error: ${err.message}` });
+            } finally {
+                sendBtn.disabled = false;
+                renderChatMessages();
+            }
+        }
+
+        function answerFromMaterialContext(question, material) {
+            const corpus = `${material.summary} ${material.raw_text || ''} ${(material.sections || []).map(s => s.heading + ' ' + s.points.join(' ')).join(' ')}`;
+            const sentences = corpus.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 15);
+
+            const stopWords = new Set(['what', 'where', 'when', 'which', 'how', 'does', 'the', 'and', 'for', 'with', 'about', 'explain', 'tell', 'from', 'into', 'that', 'this']);
+            const keywords = question
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, '')
+                .split(/\s+/)
+                .filter(w => w.length > 2 && !stopWords.has(w));
+
+            let bestScore = 0;
+            let bestSentences = [];
+
+            sentences.forEach(sent => {
+                const lower = sent.toLowerCase();
+                let hits = 0;
+                keywords.forEach(kw => {
+                    if (lower.includes(kw)) hits++;
+                });
+                if (hits > 0) {
+                    bestSentences.push({ sent, hits });
+                    if (hits > bestScore) bestScore = hits;
+                }
+            });
+
+            if (bestScore === 0 || keywords.length === 0) {
+                return `Information Unavailable in Study Material: Your uploaded material ("${material.title}") does not contain information addressing "${question}". Please upload additional notes covering this topic or ask a question related to the current document.`;
+            }
+
+            bestSentences.sort((a, b) => b.hits - a.hits);
+            const topMatches = [...new Set(bestSentences.slice(0, 2).map(x => x.sent.trim()))];
+            return `Based on "${material.title}": ${topMatches.join(' ')}`;
+        }
+
+        /* --- Export & Download Notes --- */
+        function downloadNotes(format) {
+            const m = STATE.activeMaterial;
+            if (!m) return;
+
+            let content = '';
+            if (format === 'md') {
+                content += `# ${m.title}\n**Subject:** ${m.subject_name} | **Source:** ${m.source_type}\n\n`;
+                content += `## Executive Summary\n${m.summary}\n\n`;
+                (m.sections || []).forEach(sec => {
+                    content += `## ${sec.heading}\n`;
+                    (sec.points || []).forEach(pt => { content += `- ${pt}\n`; });
+                    content += `\n`;
+                });
+                content += `## Flashcards\n`;
+                (m.flashcards || []).forEach((fc, i) => {
+                    content += `${i + 1}. **Q:** ${fc.front}\n   **A:** ${fc.back}\n`;
+                });
+            } else {
+                content += `${m.title.toUpperCase()}\nSubject: ${m.subject_name}\n${'='.repeat(50)}\n\n`;
+                content += `SUMMARY:\n${m.summary}\n\n`;
+                (m.sections || []).forEach(sec => {
+                    content += `${sec.heading}\n`;
+                    (sec.points || []).forEach(pt => { content += `  * ${pt}\n`; });
+                    content += `\n`;
+                });
+            }
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${m.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-notes.${format}`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Downloaded ${format.toUpperCase()} study guide!`, 'success');
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
